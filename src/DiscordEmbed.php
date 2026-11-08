@@ -102,9 +102,8 @@ class DiscordEmbed extends SimpleHandler
 
         // Discord needs an absolute URL
         $markdownUrl = str_replace([ '(', ')' ], [ '%28', '%29' ], $title->getCanonicalURL());
-        $isMainPage = $title->isMainPage();
 
-        if ($isMainPage) {
+        if ($title->isMainPage()) {
             $markdownTitle = $this->escapeMarkdown($this->config->get(MainConfigNames::Sitename));
             $thumbnail = $this->fetchLogoUrl();
 
@@ -118,14 +117,15 @@ class DiscordEmbed extends SimpleHandler
             $thumbnail = $this->fetchThumbnailUrl($page);
         }
 
-        $text = [ 'type' => 10, 'content' => "# [$markdownTitle]($markdownUrl)\n\n$description" ];
-        $components = [ $text ];
+        $text = [ 'type' => 10, 'content' => "## [**$markdownTitle**]($markdownUrl)\n\n$description" ];
         if ($thumbnail !== null) {
             $components = [ [
-            'type' => 9,
-            'components' => [ $text ],
-            'accessory' => [ 'type' => 11, 'media' => [ 'url' => $thumbnail ] ],
+                'type' => 9,
+                'components' => [ $text ],
+                'accessory' => [ 'type' => 11, 'media' => [ 'url' => $thumbnail ] ],
             ] ];
+        } else {
+            $components = [ $text ];
         }
 
         $response = $this->getResponseFactory()->createJson(
