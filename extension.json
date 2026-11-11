@@ -19,6 +19,12 @@
   "Hooks": {
     "BeforePageDisplay": "main"
   },
+  "config": {
+    "DiscordServerInvite": {
+      "value": "",
+      "description": "Invite link to the wiki's Discord server, shown in the footer of the Main Page embed. Leave empty to hide the link."
+    }
+  },
   "RestRoutes": [
     {
       "path": "/discord-embed",

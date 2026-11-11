@@ -21,6 +21,8 @@ Copy this folder to `extensions/DiscordEmbed`, then in LocalSettings.php:
 
 For the custom Main Page embed to work, you also need to have set `$wgSitename` and `$wgLogos` (`icon`) in your `LocalSettings.php` file. You should also set a value in `MediaWiki:Discordembed-mainpage-description` to fill the description of the main page embed.
 
+If you set `$wgDiscordServerInvite` in your `LocalSettings.php` file, the extension will also add a "<SiteName> Discord Server" link to the Main Page embed footer. This also requires `$wgSitename` to be set to function. If neither are set then the footer will be omitted.
+
 ## License
 
 This extension is licensed under the GPL-2.0-or-later license. See [LICENSE](LICENSE) for details.

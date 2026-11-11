@@ -95,6 +95,8 @@ class DiscordEmbed extends SimpleHandler
 
     public function run(): Response
     {
+        $sitename = $this->escapeMarkdown($this->config->get(MainConfigNames::Sitename));
+
         $this->contentHelper->init($this->getAuthority(), [ 'title' => $this->getValidatedParams()['title'] ]);
         $this->contentHelper->checkAccess();
         $page = $this->contentHelper->getPage();
@@ -104,7 +106,7 @@ class DiscordEmbed extends SimpleHandler
         $markdownUrl = str_replace([ '(', ')' ], [ '%28', '%29' ], $title->getCanonicalURL());
 
         if ($title->isMainPage()) {
-            $markdownTitle = $this->escapeMarkdown($this->config->get(MainConfigNames::Sitename));
+            $markdownTitle = $sitename;
             $thumbnail = $this->fetchLogoUrl();
 
             $msg = wfMessage('discordembed-mainpage-description')->inContentLanguage();
@@ -126,6 +128,16 @@ class DiscordEmbed extends SimpleHandler
             ] ];
         } else {
             $components = [ $text ];
+        }
+
+        // Done after to append the link to the bottom
+        $discordUrl = $this->config->get('DiscordServerInvite');
+        if ($title->isMainPage() && $discordUrl) {
+            $components[] = [ 'type' => 14, 'divider' => true, 'spacing' => 1 ];
+            $components[] = [
+                'type' => 10,
+                'content' => "-# [$sitename Discord Server]($discordUrl)",
+            ];
         }
 
         $response = $this->getResponseFactory()->createJson(
